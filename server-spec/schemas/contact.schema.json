@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OffCalls contact（v1 contacts[] 与 v2 分片 contacts[] 的元素）",
+  "description": "结构校验。语义规则（号码须能标准化为 E.164 或 ≥7 位末 7 位）见 vectors/phones.json；APP 对不合格的单条是跳过而非整批失败。",
+  "type": "object",
+  "required": ["id", "name", "phones"],
+  "properties": {
+    "id":           { "type": "string", "minLength": 1, "pattern": "\\S", "description": "稳定外部 ID，层内去重键，跨发布不变" },
+    "name":         { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "organization": { "type": "string", "description": "原样显示；/ · 或两侧带空格的 - 切分组织树" },
+    "phones":       { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "browsable":    { "type": "boolean", "description": "缺省：直属层 true，行业层 false" }
+  },
+  "additionalProperties": true
+}

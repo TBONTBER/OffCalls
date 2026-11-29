@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ system SplashScreen (安卓开发规范 §11): no splash Activity, no delay.
+         The icon defaults to the adaptive launcher icon; only the background is themed. -->
+    <style name="Theme.OffCalls" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/offcalls_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/offcalls_bg</item>
+    </style>
+</resources>

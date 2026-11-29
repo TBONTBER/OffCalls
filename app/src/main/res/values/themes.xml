@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose draws everything; the window background only matters for the first frame,
+         so it matches the 暖白 Bg token to avoid a white flash on cold start. -->
+    <style name="Theme.OffCalls" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/offcalls_bg</item>
+    </style>
+</resources>

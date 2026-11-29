@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mirrors ui/theme/Color.kt tokens for the few places that need XML (icon, window, splash). -->
+<resources>
+    <color name="offcalls_bg">#F1EFEA</color>      <!-- 暖白 Bg -->
+    <color name="offcalls_accent">#C45A2E</color>  <!-- 暖橙 Accent -->
+</resources>

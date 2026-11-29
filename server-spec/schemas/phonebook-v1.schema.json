@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OffCalls 号码簿 v1（单文件，解压后 ≤ 8 MiB）",
+  "type": "object",
+  "required": ["schema_version", "contacts"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at":   { "type": "string", "format": "date-time" },
+    "contacts":       { "type": "array", "items": { "$ref": "contact.schema.json" } }
+  },
+  "additionalProperties": true
+}

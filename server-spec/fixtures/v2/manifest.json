@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-10-25T10:00:00Z",
+  "shards": [
+    {
+      "id": 0,
+      "path": "s/000.json.gz",
+      "sha256": "f450793d60695b11f7ca01a750eecebfde2fdf5ce73c0a418e31f38fdbb80a7b",
+      "count": 2
+    },
+    {
+      "id": 1,
+      "path": "s/001.json",
+      "sha256": "aa8eeff6b397482238ecb972f3ccf1385158b70d388ab9bd8fb2649f86120ef8",
+      "count": 2
+    }
+  ]
+}

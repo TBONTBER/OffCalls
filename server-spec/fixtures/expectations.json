@@ -1,0 +1,24 @@
+{
+  "description": "OffCalls APP 对每个夹具的解析结果（由 APP 仓库的 ServerSpecConformanceTest 逐条验证）。tier 决定 browsable 缺省值：direct→true，industry→false。kept=入库条数，skipped=被跳过条数，browsable=进浏览集条数。",
+  "cases": [
+    { "file": "v1/minimal.json",      "tier": "direct",   "result": "v1", "kept_ids": ["u-001"],             "skipped": 0, "browsable": 1 },
+    { "file": "v1/full.json",         "tier": "direct",   "result": "v1", "kept_ids": ["c-1", "c-2", "c-3", "c-4"], "skipped": 0, "browsable": 3 },
+    { "file": "v1/full.json",         "tier": "industry", "result": "v1", "kept_ids": ["c-1", "c-2", "c-3", "c-4"], "skipped": 0, "browsable": 1 },
+    { "file": "v1/empty.json",        "tier": "direct",   "result": "v1", "kept_ids": [],                    "skipped": 0, "browsable": 0 },
+    { "file": "v1/partial-skip.json", "tier": "direct",   "result": "v1", "kept_ids": ["ok-1"],              "skipped": 4, "browsable": 1 },
+    {
+      "file": "v2/manifest.json", "tier": "industry", "result": "v2",
+      "shards": [
+        { "id": 0, "kept_ids": ["i-1", "i-2"], "skipped": 0, "browsable": 1 },
+        { "id": 1, "kept_ids": ["i-3"],        "skipped": 1, "browsable": 0 }
+      ]
+    },
+    { "file": "invalid/trailing-comma.json",   "tier": "direct", "result": "malformed" },
+    { "file": "invalid/missing-version.json",  "tier": "direct", "result": "malformed" },
+    { "file": "invalid/missing-contacts.json", "tier": "direct", "result": "malformed" },
+    { "file": "invalid/html-error-page.html",  "tier": "direct", "result": "malformed" },
+    { "file": "invalid/manifest-bad-sha.json", "tier": "direct", "result": "malformed" },
+    { "file": "invalid/manifest-dup-id.json",  "tier": "direct", "result": "malformed" },
+    { "file": "invalid/version-3.json",        "tier": "direct", "result": "version_mismatch", "got": 3 }
+  ]
+}

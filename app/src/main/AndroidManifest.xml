@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- PRD §6.4 minimal permissions -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Held, never used to read (no ContactsContract access — NoContactsReadTest): Telecom skips a
+         user-chosen call-screening app for numbers saved in 系统通讯录 unless it holds READ_CONTACTS
+         (AOSP CallScreeningServiceFilter / CallsManager, incoming + outgoing). PRD §6.4. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+
+    <!-- Intentionally NOT requested: CALL_PHONE, READ_CALL_LOG,
+         READ_PHONE_STATE, READ_PHONE_NUMBERS, RECEIVE_BOOT_COMPLETED. See PRD §6.4. -->
+
+    <!-- 安卓开发规范 §2: allowBackup=false only stops cloud backup on targetSdk 31+;
+         dataExtractionRules also blocks device-to-device transfer (prefs hold token URLs).
+         API 29/30 ignore dataExtractionRules, but there allowBackup=false already disables every
+         backup path incl. D2D, so fullBackupContent adds nothing (lint DataExtractionRules ignored).
+         §7: HTTPS only. §11: adaptive/themed icon, system splash (values-v31), predictive back. -->
+    <application
+        android:name=".OffCallsApp"
+        android:label="OffCalls"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.OffCalls"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        tools:ignore="DataExtractionRules"
+        android:usesCleartextTraffic="false"
+        android:enableOnBackInvokedCallback="true"
+        tools:targetApi="33">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- PRD §5.3 / §6.6: system-bound on demand. No foreground service. -->
+        <service
+            android:name=".service.OffCallsScreeningService"
+            android:permission="android.permission.BIND_SCREENING_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService"/>
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

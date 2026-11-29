@@ -1,0 +1,119 @@
+openapi: 3.1.0
+info:
+  title: OffCalls 号码簿分发接口
+  version: "2.0"
+  description: |
+    OffCalls Android APP 只会对这些资源发 GET，不调用其他接口。
+    路径只是示例：APP 里每层（直属层 / 行业层）各填一个完整 URL，路径和 query 都由部署方决定。
+    规范性要求见 README.md §3。Schema 在 schemas/ 目录（JSON Schema 2020-12）。
+
+    APP 发出的请求：
+      - 只用 https，URL ≤ 2000 字符，Accept: application/json，Accept-Encoding: gzip（平台默认）
+      - 只在根文档（v1 文件 / v2 清单）的请求上带 If-None-Match / If-Modified-Since，分片请求不带
+      - 不发 Authorization；鉴权只能放在 URL 里
+      - 连接超时 10s，读超时 15s；5xx 或网络错误重试 1 次（间隔 1s），4xx 不重试
+servers:
+  - url: https://pb.example.com
+paths:
+  /direct.json:
+    get:
+      summary: v1 单文件（小层，例如直属层）
+      operationId: getPhonebookV1
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatch"
+        - $ref: "#/components/parameters/IfModifiedSince"
+        - $ref: "#/components/parameters/Token"
+      responses:
+        "200":
+          description: 整层全量文档。APP 用它整层替换本地数据。
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+            Last-Modified: { $ref: "#/components/headers/LastModified" }
+          content:
+            application/json:
+              schema: { $ref: "schemas/phonebook-v1.schema.json" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        "4XX": { $ref: "#/components/responses/ClientError" }
+        "5XX": { $ref: "#/components/responses/ServerError" }
+  /industry/manifest.json:
+    get:
+      summary: v2 清单（大层，例如行业层）
+      operationId: getManifestV2
+      description: |
+        根文档的 schema_version 决定格式：1 = v1 单文件，2 = v2 清单。同一个 URL 可以在两种格式之间切换。
+        只有清单走条件请求；APP 下载完所有变化的分片后才记下清单的 ETag。
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatch"
+        - $ref: "#/components/parameters/IfModifiedSince"
+        - $ref: "#/components/parameters/Token"
+      responses:
+        "200":
+          description: 清单
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+            Last-Modified: { $ref: "#/components/headers/LastModified" }
+          content:
+            application/json:
+              schema: { $ref: "schemas/manifest-v2.schema.json" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        "4XX": { $ref: "#/components/responses/ClientError" }
+        "5XX": { $ref: "#/components/responses/ServerError" }
+  /industry/s/{shard}:
+    get:
+      summary: v2 分片（路径来自清单的 shards[].path）
+      operationId: getShardV2
+      description: |
+        不带条件请求头，必须返回 200 + body（返回 304 会被当作错误）。
+        body 可以是 .json.gz 文件原样下发（APP 按 1f 8b 魔数自动解压），也可以用 Content-Encoding: gzip。
+        APP 对解压后的字节算 SHA-256，与清单比对，不一致就拒绝这个分片。
+      parameters:
+        - name: shard
+          in: path
+          required: true
+          schema: { type: string }
+          example: 000.json.gz
+        - $ref: "#/components/parameters/Token"
+      responses:
+        "200":
+          description: 分片
+          content:
+            application/json:
+              schema: { $ref: "schemas/shard-v2.schema.json" }
+            application/gzip:
+              schema: { type: string, format: binary }
+        "4XX": { $ref: "#/components/responses/ClientError" }
+        "5XX": { $ref: "#/components/responses/ServerError" }
+components:
+  parameters:
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      description: 上次 200 响应的 ETag 原样回传（APP 不解析，弱 ETag 也行）
+      schema: { type: string }
+    IfModifiedSince:
+      name: If-Modified-Since
+      in: header
+      required: false
+      description: 上次 200 响应的 Last-Modified 原样回传
+      schema: { type: string }
+    Token:
+      name: token
+      in: query
+      required: false
+      description: 可选的 URL 内鉴权（参数名由部署方定）。相对分片路径会自动继承清单 URL 的 query。
+      schema: { type: string }
+  headers:
+    ETag:
+      description: 推荐返回；内容变了它必须变
+      schema: { type: string }
+    LastModified:
+      description: 推荐返回（HTTP-date）
+      schema: { type: string }
+  responses:
+    NotModified:
+      description: 内容未变（不带 body）。APP 只更新"上次同步时间"。
+    ClientError:
+      description: 401/403/404/410 等。APP 保留旧数据、不重试，提示"URL 无效或访问被拒（错误码 XXX）"。不要用 200 返回错误页。
+    ServerError:
+      description: APP 重试 1 次后保留旧数据，提示"服务端错误，稍后重试"。

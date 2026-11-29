@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OffCalls 号码簿 v2 清单（解压后 ≤ 8 MiB）",
+  "description": "shards[].id 在清单内必须唯一（JSON Schema 无法表达，需额外检查）。",
+  "type": "object",
+  "required": ["schema_version", "shards"],
+  "properties": {
+    "schema_version": { "const": 2 },
+    "generated_at":   { "type": "string", "format": "date-time" },
+    "shards": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "sha256", "count"],
+        "properties": {
+          "id":     { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+          "path":   { "type": "string", "minLength": 1, "pattern": "\\S", "description": "相对清单 URL 解析；无自身 query 的相对路径继承清单 query；结果须为 https" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$", "description": "分片解压后字节的 SHA-256，推荐小写" },
+          "count":  { "type": "integer", "minimum": 0, "maximum": 2147483647, "description": "该分片 contacts 数组长度" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Find audit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { padding: 24px; background: #E9E6DE; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(2, 412px); gap: 24px; }
+  .cell { display: flex; flex-direction: column; gap: 6px; }
+  .cell .lbl { font: 500 12px/1.3 var(--sans); color: #4A463F; }
+  .phone-mock {
+    width: 412px; height: 820px;
+    border-radius: 32px;
+    background: var(--card);
+    border: 1px solid #D9D4C7;
+    overflow: hidden;
+  }
+  .phone-mock .screen-mock { height: 100%; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../phone.jsx"></script>
+<script type="text/babel" src="../search.jsx"></script>
+<script type="text/babel">
+const variants = [
+  ['empty', '号码簿空'],
+  ['idle', 'idle · 默认折叠'],
+  ['idle-drill', 'idle · 三级下钻'],
+  ['idle-drill-expanded', 'idle · 多号展开'],
+  ['name', '姓名「张」'],
+  ['number', '号码「138」1/2/3+ 混合'],
+  ['number-mixed', '号码 · 3+ 部分命中'],
+  ['number-overflow', '2 号 · 同行挤不下'],
+  ['token-and', '多 token AND'],
+  ['org-only', '组织名'],
+  ['org-multi', '组织 · 3+ 号'],
+  ['no-result', '无结果'],
+  ['perm-missing', '权限缺失'],
+];
+const App = () => (
+  <div className="grid">
+    {variants.map(([v, lbl]) => (
+      <div className="cell" key={v}>
+        <div className="lbl">{lbl}</div>
+        <div className="phone-mock"><div className="screen-mock"><FindScreen variant={v} /></div></div>
+      </div>
+    ))}
+  </div>
+);
+ReactDOM.createRoot(document.getElementById('grid')).render(<App/>);
+</script>
+</body>
+</html>

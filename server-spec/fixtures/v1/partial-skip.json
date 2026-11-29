@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "contacts": [
+    {"id": "ok-1", "name": "王五", "organization": "办公室", "phones": ["12345", "139 1111 2222"]},
+    {"name": "缺 id", "organization": "办公室", "phones": ["13800002222"]},
+    {"id": "blank-name", "name": "  ", "organization": "办公室", "phones": ["13800003333"]},
+    {"id": "short-only", "name": "只有短号", "organization": "办公室", "phones": ["10086", "12345"]},
+    {"id": "no-phones", "name": "空号码", "organization": "办公室", "phones": []}
+  ]
+}

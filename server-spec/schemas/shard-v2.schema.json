@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OffCalls 号码簿 v2 分片（解压后 ≤ 4 MiB）",
+  "type": "object",
+  "required": ["contacts"],
+  "properties": {
+    "contacts": { "type": "array", "items": { "$ref": "contact.schema.json" } }
+  },
+  "additionalProperties": true
+}

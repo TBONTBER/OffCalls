@@ -1,0 +1,25 @@
+{
+  "description": "号码标准化测试向量（APP 端 PhoneNormalizer：libphonenumber，region=CN）。usable=该号码能否入库（e164 或 last7 至少一个非空）。服务端可用任一语言的 libphonenumber 移植版复现，用于发布前预校验；由 APP 仓库的 ServerSpecConformanceTest 逐条验证。",
+  "region": "CN",
+  "vectors": [
+    { "input": "+8613800001111",        "e164": "+8613800001111", "last7": "0001111", "usable": true,  "note": "E.164，最推荐" },
+    { "input": "13800001111",           "e164": "+8613800001111", "last7": "0001111", "usable": true },
+    { "input": "138 0000 1111",         "e164": "+8613800001111", "last7": "0001111", "usable": true },
+    { "input": "138-0000-1111",         "e164": "+8613800001111", "last7": "0001111", "usable": true,  "note": "手机号分组连字符不是分机" },
+    { "input": "+86 138-0000-1111",     "e164": "+8613800001111", "last7": "0001111", "usable": true },
+    { "input": "8613800001111",         "e164": "+8613800001111", "last7": "0001111", "usable": true,  "note": "无 + 的 86 前缀" },
+    { "input": "010-12345678",          "e164": "+861012345678",  "last7": "2345678", "usable": true },
+    { "input": "010 1234 5678",         "e164": "+861012345678",  "last7": "2345678", "usable": true },
+    { "input": "+86 21 5566 7788",      "e164": "+862155667788",  "last7": "5667788", "usable": true },
+    { "input": "010-12345678 转 8866",  "e164": "+861012345678",  "last7": "2345678", "usable": true,  "note": "中文分机" },
+    { "input": "010-12345678 ext 123",  "e164": "+861012345678",  "last7": "2345678", "usable": true },
+    { "input": "010-12345678#123",      "e164": "+861012345678",  "last7": "2345678", "usable": true },
+    { "input": "010-12345678-123",      "e164": "+861012345678",  "last7": "2345678", "usable": true,  "note": "尾部 -≤5 位，去掉后主号合法 → 视为分机" },
+    { "input": "021-66778899-321",      "e164": "+862166778899",  "last7": "6778899", "usable": true },
+    { "input": "99 8877 66",            "e164": null,             "last7": "9887766", "usable": true,  "note": "非合法 CN 号码，但 ≥7 位 → 只能按末 7 位兜底匹配" },
+    { "input": "12345",                 "e164": null,             "last7": null,      "usable": false, "note": "<7 位短号 → 丢弃" },
+    { "input": "10086",                 "e164": null,             "last7": null,      "usable": false, "note": "服务短号 → 丢弃" },
+    { "input": "abc-xyz",               "e164": null,             "last7": null,      "usable": false },
+    { "input": "",                      "e164": null,             "last7": null,      "usable": false }
+  ]
+}

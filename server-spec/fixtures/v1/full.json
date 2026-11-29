@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-18T10:00:00Z",
+  "contacts": [
+    {
+      "id": "c-1",
+      "name": "张三",
+      "organization": "技术中台 / 后端组",
+      "phones": ["138 0000 1111", "010-12345678 转 8866", "+86 21 5566 7788"],
+      "browsable": true
+    },
+    {
+      "id": "c-2",
+      "name": "张三",
+      "organization": "党委办公室",
+      "phones": ["138 0000 1111"]
+    },
+    {
+      "id": "c-3",
+      "name": "赵青",
+      "organization": "财务部",
+      "phones": ["010 8765 4321"]
+    },
+    {
+      "id": "c-4",
+      "name": "张雨欣",
+      "organization": "行政部 / 车队",
+      "phones": ["13988880000"],
+      "browsable": false,
+      "dept_code": "ADM-02"
+    }
+  ]
+}
